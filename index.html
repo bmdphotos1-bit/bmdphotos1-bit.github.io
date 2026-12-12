@@ -1,624 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B.DaSilva.Photography</title>
-  <link rel="icon" type="image/png" href="Asset 5@2x.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ink:       #0e0e0e;
-      --ink-mid:   #3a3a3a;
-      --ink-soft:  #888;
-      --cream:     #f5f2ee;
-      --paper:     #faf8f5;
-      --accent:    #4a9eff;
-      --white:     #ffffff;
-      --nav-h:     72px;
-      --serif:     'Bebas Neue', Impact, sans-serif;
-      --sans:      'Inter', system-ui, sans-serif;
-      --ease:      cubic-bezier(.22,.68,0,1.2);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: var(--sans); background: var(--ink); color: var(--cream); -webkit-font-smoothing: antialiased; }
-    img { display: block; width: 100%; object-fit: cover; }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; font-family: var(--sans); border: none; background: none; }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: var(--nav-h);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      transition: background .4s, backdrop-filter .4s;
-    }
-    nav.scrolled { background: rgba(14,14,14,.88); backdrop-filter: blur(12px); }
-    .nav-logo {
-      font-family: var(--serif); font-size: 1.25rem; font-weight: 400;
-      letter-spacing: .04em; color: var(--cream);
-      display: flex; align-items: center; gap: 0.6rem; white-space: nowrap;
-    }
-    .nav-logo-dot {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: url("Asset 5@2x.png") center/contain no-repeat; flex-shrink: 0;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); transition: color .2s; }
-    .nav-links a:hover { color: var(--cream); }
-    .nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 4px; }
-    .nav-toggle span { display: block; width: 24px; height: 1px; background: var(--cream); transition: .3s; }
-
-    /* HERO */
-    .hero {
-      position: relative; height: 100vh; min-height: 600px;
-      display: flex; align-items: flex-end;
-      padding: clamp(2rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('SCRL_0069.JPG');
-      background-size: cover; background-position: center 60%;
-    }
-    .hero-bg::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(14,14,14,1) 0%, rgba(14,14,14,.4) 45%, rgba(14,14,14,.3) 100%);
-    }
-    .hero-content { position: relative; z-index: 1; max-width: 680px; }
-    .hero-eyebrow { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; opacity: .9; }
-    .hero-title {
-      font-family: var(--serif);
-      font-size: clamp(3.5rem, 9vw, 8rem);
-      font-weight: 400; line-height: 1; letter-spacing: .02em;
-      color: var(--white); margin-bottom: 1.5rem;
-    }
-    .hero-title em { font-style: normal; color: var(--accent); display: block; }
-    .hero-cta { display: inline-flex; align-items: center; gap: .75rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--white); border-bottom: 1px solid var(--accent); padding-bottom: .3rem; transition: gap .25s var(--ease); }
-    .hero-cta:hover { gap: 1.25rem; }
-    .hero-scroll { position: absolute; right: clamp(1.5rem, 5vw, 4rem); bottom: 2.5rem; writing-mode: vertical-rl; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: .75rem; }
-    .hero-scroll::after { content: ''; display: block; width: 1px; height: 48px; background: var(--ink-soft); animation: scrollline 1.8s ease-in-out infinite; }
-    @keyframes scrollline { 0%,100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(.4); opacity: .4; } }
-
-    /* SECTIONS */
-    section { padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem); }
-    .section-label { font-size: .65rem; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; opacity: .9; }
-    .section-title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 300; line-height: 1.08; color: var(--cream); }
-    .section-title em { font-style: italic; color: var(--accent); }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* PORTFOLIO */
-    #portfolio { background: #0a0a0a; }
-    .gallery-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-    .filter-btn { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem 1rem; border: 1px solid rgba(74,158,255,.2); color: var(--ink-soft); border-radius: 2px; transition: all .2s; }
-    .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); }
-    .filter-btn.disabled { opacity: .25; cursor: not-allowed; border-color: rgba(74,158,255,.1); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
-    .gallery-item { overflow: hidden; cursor: pointer; position: relative; background: #1a1a1a; }
-    .gallery-item:nth-child(1) { grid-column: span 8; grid-row: span 2; }
-    .gallery-item:nth-child(2) { grid-column: span 4; }
-    .gallery-item:nth-child(3) { grid-column: span 4; }
-    .gallery-item:nth-child(4) { grid-column: span 5; }
-    .gallery-item:nth-child(5) { grid-column: span 4; }
-    .gallery-item:nth-child(6) { grid-column: span 3; }
-    .gallery-item:nth-child(7) { grid-column: span 6; }
-    .gallery-item:nth-child(8) { grid-column: span 6; }
-    .gallery-item:nth-child(9) { grid-column: span 4; }
-    .gallery-item:nth-child(10) { grid-column: span 8; }
-    .gallery-item:nth-child(11) { grid-column: span 6; }
-    .gallery-item:nth-child(12) { grid-column: span 6; }
-    .gallery-item:nth-child(13) { grid-column: span 8; }
-    .gallery-item:nth-child(14) { grid-column: span 4; }
-    .gallery-item:nth-child(15) { grid-column: span 4; }
-    .gallery-item:nth-child(16) { grid-column: span 8; }
-    .gallery-item:nth-child(17) { grid-column: span 6; }
-    .gallery-item:nth-child(18) { grid-column: span 6; }
-    .gallery-item:nth-child(19) { grid-column: span 8; }
-    .gallery-item:nth-child(20) { grid-column: span 4; }
-    .gallery-item:nth-child(21) { grid-column: span 4; }
-    .gallery-item:nth-child(22) { grid-column: span 4; }
-    .gallery-item:nth-child(23) { grid-column: span 4; }
-    .gallery-item:nth-child(24) { grid-column: span 6; }
-    .gallery-item:nth-child(25) { grid-column: span 6; }
-    .gallery-item img { height: 100%; min-height: 220px; transition: transform .6s var(--ease), filter .4s; filter: brightness(.92); }
-    .gallery-item:hover img { transform: scale(1.04); filter: brightness(1); }
-    .gallery-item .item-overlay { position: absolute; inset: 0; background: rgba(14,14,14,0); display: flex; align-items: flex-end; padding: 1rem; transition: background .3s; }
-    .gallery-item:hover .item-overlay { background: rgba(14,14,14,.35); }
-    .item-meta { opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--white); }
-    .gallery-item:hover .item-meta { opacity: 1; transform: none; }
-
-    /* ABOUT */
-    #about { background: #0a0a0a; color: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-    #about .section-title { color: var(--cream); }
-    .about-image-wrap { position: relative; }
-    .about-image-wrap img { aspect-ratio: 3/4; height: auto; border: 1px solid rgba(74,158,255,.15); }
-    .about-accent { position: absolute; bottom: -1.5rem; right: -1.5rem; z-index: -1; width: 60%; aspect-ratio: 1; background: var(--accent); opacity: .08; border-radius: 50%; }
-    .about-box { position: absolute; top: -1.25rem; right: -1.25rem; z-index: -1; width: 45%; aspect-ratio: 1; background: var(--accent); opacity: .18; border-radius: 4px; }
-    .about-body { font-size: 1rem; line-height: 1.85; color: rgba(245,242,238,.65); margin: 1.5rem 0 2rem; }
-    .about-stats { display: flex; gap: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(74,158,255,.15); }
-    .stat-num { font-family: var(--serif); font-size: 2.75rem; font-weight: 300; color: var(--accent); }
-    .stat-label { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-top: .35rem; }
-
-    /* SERVICES */
-    #services { background: #111; }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px; margin-top: 3rem;
-      border: 1px solid rgba(74,158,255,.12);
-    }
-    .service-card {
-      padding: 2.5rem 2rem; border: 1px solid rgba(74,158,255,.12);
-      transition: background .3s, transform .3s;
-      display: flex; flex-direction: column;
-    }
-    .service-card:hover { background: rgba(74,158,255,.06); transform: translateY(-2px); }
-    .service-icon { font-size: 1.75rem; margin-bottom: 1.25rem; }
-    .service-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--cream); margin-bottom: .75rem; }
-    .service-desc { font-size: .875rem; line-height: 1.7; color: var(--ink-soft); margin-bottom: 1.5rem; flex: 1; }
-    .service-cta {
-      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--accent); border-bottom: 1px solid rgba(74,158,255,.3);
-      padding-bottom: .2rem; align-self: flex-start;
-      transition: border-color .2s, gap .2s;
-    }
-    .service-cta:hover { border-color: var(--accent); }
-    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
-
-    /* TESTIMONIALS */
-    #testimonials { background: var(--paper); color: var(--ink); }
-    .testimonials-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-    .testimonial { padding: 2rem; background: var(--white); border-left: 2px solid var(--accent); }
-    .testimonial-text { font-family: var(--serif); font-size: 1.15rem; font-weight: 300; line-height: 1.7; color: var(--ink); font-style: italic; margin-bottom: 1.5rem; }
-    .testimonial-author { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-
-    /* CONTACT */
-    #contact { background: #0a0a0a; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; border-top: 1px solid rgba(74,158,255,.1); }
-    .contact-intro { font-size: .95rem; line-height: 1.8; color: rgba(245,242,238,.5); margin: 1.25rem 0 2rem; }
-    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-row { display: flex; gap: .75rem; align-items: center; font-size: 1rem; color: var(--ink-soft); }
-    .contact-row strong { color: var(--cream); font-weight: 400; }
-    .social-links { display: flex; gap: 1.25rem; margin-top: 2rem; }
-    .social-link {
-      display: flex; align-items: center; gap: .5rem;
-      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
-      color: rgba(245,242,238,.5); transition: color .2s;
-    }
-    .social-link svg { width: 20px; height: 20px; fill: white; opacity: .5; transition: opacity .2s; }
-    .social-link:hover { color: var(--cream); }
-    .social-link:hover svg { opacity: 1; }
-    .contact-form { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 6rem; }
-    .form-field { display: flex; flex-direction: column; gap: .4rem; }
-    .form-field label { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-    .form-field input, .form-field select, .form-field textarea { background: rgba(74,158,255,.04); border: 1px solid rgba(74,158,255,.2); color: var(--cream); padding: .75rem 1rem; font-family: var(--sans); font-size: .9rem; outline: none; transition: border-color .2s; border-radius: 2px; }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); background: rgba(74,158,255,.08); }
-    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(245,242,238,.25); }
-    .form-field textarea { resize: vertical; min-height: 120px; }
-    .form-field select option { background: var(--ink); }
-    .form-field input[type="date"], .form-field input[type="time"] { color-scheme: dark; min-height: 2.9rem; -webkit-appearance: none; appearance: none; }
-    .btn-submit { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; padding: 1rem 2rem; background: var(--accent); color: var(--ink); border-radius: 2px; font-weight: 500; transition: background .2s, transform .15s; align-self: flex-start; }
-    .btn-submit:hover { background: #d4b890; }
-    .btn-submit:active { transform: scale(.98); }
-    .form-success { display: none; padding: 1rem 1.25rem; background: rgba(74,158,255,.08); border: 1px solid rgba(74,158,255,.25); color: var(--accent); font-size: .85rem; border-radius: 2px; }
-
-    /* FOOTER */
-    footer { padding: 2.5rem clamp(1.5rem, 5vw, 4rem); border-top: 1px solid rgba(74,158,255,.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: #0a0a0a; }
-    .footer-copy { font-size: .7rem; letter-spacing: .06em; color: var(--ink-soft); }
-    .footer-logo { font-family: var(--serif); font-size: 1.1rem; font-weight: 300; color: rgba(245,242,238,.4); letter-spacing: .04em; }
-
-    /* LIGHTBOX */
-    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(10,10,10,.96); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
-    .lightbox.open { opacity: 1; pointer-events: all; }
-    .lightbox-img { max-width: 90vw; max-height: 88vh; object-fit: contain; width: auto; }
-    .lightbox-close { position: fixed; top: 1.5rem; right: 2rem; font-size: 1.75rem; color: var(--ink-soft); transition: color .2s; z-index: 201; background: none; border: none; cursor: pointer; line-height: 1; }
-    .lightbox-close:hover { color: var(--cream); }
-    .lightbox-prev, .lightbox-next { position: fixed; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--ink-soft); padding: 1rem; transition: color .2s; background: none; border: none; cursor: pointer; }
-    .lightbox-prev { left: 1rem; }
-    .lightbox-next { right: 1rem; }
-    .lightbox-prev:hover, .lightbox-next:hover { color: var(--cream); }
-    .lightbox-caption { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-
-    /* MOBILE MENU */
-    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 99; background: rgba(14,14,14,.97); align-items: center; justify-content: center; flex-direction: column; gap: 2.5rem; }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--cream); }
-
-    /* RESPONSIVE — TABLET */
-    @media (max-width: 900px) {
-      #about { grid-template-columns: 1fr; }
-      #contact { grid-template-columns: 1fr; }
-      .gallery-item:nth-child(1) { grid-column: span 12; }
-      .gallery-item:nth-child(2), .gallery-item:nth-child(3) { grid-column: span 6; }
-      .gallery-item:nth-child(4), .gallery-item:nth-child(5), .gallery-item:nth-child(6) { grid-column: span 4; }
-      .gallery-item:nth-child(7), .gallery-item:nth-child(8) { grid-column: span 6; }
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* RESPONSIVE — MOBILE */
-    @media (max-width: 640px) {
-      /* Nav */
-      .nav-links { display: none; }
-      .nav-toggle { display: flex; }
-      .nav-logo { font-size: 1rem; }
-      .nav-logo-dot { width: 28px; height: 28px; }
-
-      /* Hero */
-      .hero { padding: 1.5rem 1.5rem 3rem; }
-      .hero-bg { background-position: center 70%; }
-      .hero-title { font-size: clamp(2.8rem, 14vw, 4.5rem); }
-      .hero-scroll { display: none; }
-
-      /* Sections */
-      section { padding: 3.5rem 1.25rem; }
-      .section-title { font-size: clamp(1.9rem, 8vw, 2.5rem); }
-
-      /* Gallery */
-      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 4px; }
-      .gallery-item { grid-column: span 1 !important; }
-      .gallery-item:nth-child(1) { grid-column: span 2 !important; }
-      .gallery-item img { min-height: 160px; }
-      .filter-bar { gap: .35rem; }
-      .filter-btn { font-size: .6rem; padding: .35rem .7rem; }
-
-      /* About */
-      .about-image-wrap img { aspect-ratio: 4/3; }
-      .about-accent { display: none; }
-      .about-box { display: none; }
-      .about-stats { gap: 1.25rem; flex-wrap: wrap; }
-      .stat-num { font-size: 2rem; }
-
-      /* Services */
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card { padding: 1.75rem 1.25rem; }
-      .service-card:hover { transform: none; }
-
-      /* Contact */
-      #contact { gap: 2.5rem; }
-      .contact-form { gap: .75rem; }
-      .form-field input, .form-field select, .form-field textarea { font-size: .85rem; padding: .65rem .85rem; }
-      .name-grid { grid-template-columns: 1fr !important; }
-      .btn-submit { width: 100%; text-align: center; justify-content: center; padding: .9rem; }
-
-      /* Footer */
-      footer { flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1.75rem 1.25rem; }
-
-      /* Lightbox */
-      .lightbox-prev { left: .25rem; }
-      .lightbox-next { right: .25rem; }
-      .lightbox-img { max-width: 96vw; max-height: 80vh; }
-
-      /* Mobile menu */
-      .mobile-menu a { font-size: 1.75rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.DaSilva.Photography | Sports photos and video in Hunterdon County, NJ</title>
+<meta name="description" content="Sports photography, highlight videos, media days and graphics for teams and athletes in Hunterdon County, NJ. See the work and request a quote.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="#main"><img src="img/logo.png" alt="" width="40" height="40">B.DaSilva.Photography</a>
+<ul class="links"><li><a href="#photos">Photos</a></li><li><a href="graphics.html">Graphics</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a class="btn btn-primary" href="#contactForm">Request a quote</a></li></ul>
+<button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><a href="#photos">Photos</a><a href="graphics.html">Graphics</a><a href="#services">Services</a><a href="#about">About</a><a class="btn btn-primary" href="#contactForm">Request a quote</a></nav>
+<main id="main">
+<section class="hero"><img src="img/dsc00435.jpg" alt="Football player facing two opponents under the lights" width="1600" height="1066" fetchpriority="high">
+<div class="wrap"><h1><span>Every game</span> <span>has a story.</span></h1>
+<p>Sports photography, video and graphics in Hunterdon County, NJ.</p>
+<div class="actions"><a class="btn btn-primary" href="#contactForm">Request a quote</a><a class="btn btn-line" href="#photos">View my work</a></div></div></section>
 
-<!-- NAV -->
-<nav id="nav">
-  <a class="nav-logo" href="#hero">
-    <div class="nav-logo-dot"></div>
-    B.DaSilva.Photography
-  </a>
-  <ul class="nav-links">
-    <li><a href="#portfolio">Work</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="graphics.html">Graphics</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-toggle" aria-label="Open menu" onclick="toggleMobileMenu()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#" style="font-size:1.1rem;color:var(--accent);margin-bottom:.5rem;">B.DaSilva.Photography</a>
-  <a href="#portfolio" onclick="toggleMobileMenu()">Work</a>
-  <a href="#about" onclick="toggleMobileMenu()">About</a>
-  <a href="#services" onclick="toggleMobileMenu()">Services</a>
-  <a href="graphics.html" onclick="toggleMobileMenu()">Graphics</a>
-  <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+<section class="photos" id="photos"><div class="wrap" data-gallery="photo">
+<h2>Find your sport</h2>
+<div class="tabs" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="football" aria-pressed="false">Football</button><button type="button" data-filter="basketball" aria-pressed="false">Basketball</button><button type="button" data-filter="diamond" aria-pressed="false">Baseball &amp; Softball</button><button type="button" data-filter="lacrosse" aria-pressed="false">Lacrosse</button><button type="button" data-filter="soccer" aria-pressed="false">Soccer</button><button type="button" data-filter="other" aria-pressed="false">More</button></div>
+<p class="count" aria-live="polite"></p>
+<div class="grid">
+<button type="button" class="tile" data-cat="football" data-full="img/dsc09766.jpg" data-caption="Football"><span class="im"><img src="img/dsc09766-sm.jpg" alt="Football team running onto the field with an American flag and a school flag" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="basketball" data-full="img/dsc06577.jpg" data-caption="Basketball"><span class="im"><img src="img/dsc06577-sm.jpg" alt="Basketball player taking a jump shot in front of a full crowd" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="other" data-full="img/dsc06316.jpg" data-caption="Volleyball"><span class="im"><img src="img/dsc06316-sm.jpg" alt="Volleyball player in the air, about to serve" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="football" data-full="img/dsc08004.jpg" data-caption="Football"><span class="im"><img src="img/dsc08004-sm.jpg" alt="Silhouette of a football player sitting in a red-lit locker room" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="soccer" data-full="img/dsc09674.jpg" data-caption="Soccer"><span class="im"><img src="img/dsc09674-sm.jpg" alt="Two soccer players going for the ball" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="diamond" data-full="img/dsc09002.jpg" data-caption="Baseball"><span class="im"><img src="img/dsc09002-sm.jpg" alt="Baseball player on the base path with dust in the air and a scoreboard behind" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="basketball" data-full="img/dsc04454.jpg" data-caption="Basketball"><span class="im"><img src="img/dsc04454-sm.jpg" alt="Basketball player lining up a shot in front of the crowd" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="diamond" data-full="img/img-0611.jpg" data-caption="Baseball"><span class="im"><img src="img/img-0611-sm.jpg" alt="Silhouette of a pitcher throwing against a blue sky" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="lacrosse" data-full="img/dsc00079.jpg" data-caption="Lacrosse"><span class="im"><img src="img/dsc00079-sm.jpg" alt="Lacrosse players chasing a ground ball" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="basketball" data-full="img/dsc00899.jpg" data-caption="Basketball"><span class="im"><img src="img/dsc00899-sm.jpg" alt="Basketball player dunking" loading="lazy" style="object-position:50% 0"></span></button>
+<button type="button" class="tile" data-cat="other" data-full="img/img-9704.jpg" data-caption="Ice hockey"><span class="im"><img src="img/img-9704-sm.jpg" alt="Hockey player kneeling on the ice" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="football" data-full="img/dsc08045.jpg" data-caption="Football"><span class="im"><img src="img/dsc08045-sm.jpg" alt="Silhouette of a football player in a helmet, finger to lips, in a red-lit locker room" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="basketball" data-full="img/dsc00583.jpg" data-caption="Basketball"><span class="im"><img src="img/dsc00583-sm.jpg" alt="Basketball player looking to pass around a defender" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="diamond" data-full="img/dsc06992.jpg" data-caption="Softball"><span class="im"><img src="img/dsc06992-sm.jpg" alt="Studio portrait of a softball player holding a bat and ball" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="lacrosse" data-full="img/dsc05843.jpg" data-caption="Lacrosse"><span class="im"><img src="img/dsc05843-sm.jpg" alt="Studio portrait of a lacrosse player holding out a stick" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="football" data-full="img/dsc08132.jpg" data-caption="Football"><span class="im"><img src="img/dsc08132-sm.jpg" alt="Three football players posing, in black and white" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="basketball" data-full="img/dsc06939.jpg" data-caption="Basketball"><span class="im"><img src="img/dsc06939-sm.jpg" alt="Basketball player following through on a shot, in black and white" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="diamond" data-full="img/dsc07002.jpg" data-caption="Softball"><span class="im"><img src="img/dsc07002-sm.jpg" alt="Close-up of hands with a championship ring gripping a bat" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="diamond" data-full="img/dsc08658.jpg" data-caption="Baseball"><span class="im"><img src="img/dsc08658-sm.jpg" alt="Pitcher on the mound getting ready to throw" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="soccer" data-full="img/img-7933.jpg" data-caption="Soccer"><span class="im"><img src="img/img-7933-sm.jpg" alt="Player with hands on head during a night game, in black and white" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="football" data-full="img/dsc08100.jpg" data-caption="Football"><span class="im"><img src="img/dsc08100-sm.jpg" alt="Football player in red with gloves held toward the camera" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="football" data-full="img/4.jpg" data-caption="Football"><span class="im"><img src="img/4-sm.jpg" alt="Football players lined up before the snap" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="football" data-full="img/dsc08060.jpg" data-caption="Football"><span class="im"><img src="img/dsc08060-sm.jpg" alt="Football players in a red and teal locker room" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="other" data-full="img/dsc04782.jpg" data-caption="Sports"><span class="im"><img src="img/dsc04782-sm.jpg" alt="Two athletes crossing taped wrists, in black and white" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="other" data-full="img/dsc06362.jpg" data-caption="Street"><span class="im"><img src="img/dsc06362-sm.jpg" alt="Dark green car parked in front of evergreen trees" loading="lazy"></span></button>
 </div>
+<div class="more"><button type="button" class="btn btn-line">Show all 25 photos</button></div>
+</div></section>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">SPORTS PHOTOGRAPHER</p>
-    <h1 class="hero-title">
-      EVERY GAME
-      <em>HAS A STORY.</em>
-    </h1>
-    <a href="#portfolio" class="hero-cta">View my work &nbsp;→</a>
-  </div>
-  <span class="hero-scroll" aria-hidden="true">Scroll</span>
-</section>
+<section class="band" id="services"><div class="wrap"><h2>Services</h2>
+<ul class="svc">
+<li><h3>Sports Photography / Game Coverage</h3><p>Capturing the excitement of sports events, games, and athlete portraits. On-location coverage across New Jersey and beyond.</p><a href="#contactForm" class="service-cta" data-service="Sports Photography / Game Coverage" aria-label="Request a quote for Sports Photography / Game Coverage">Request a quote →</a></li>
+<li><h3>Sports Videography / Highlight Films</h3><p>Professional game filming, cinematic highlight reels, player showcases, and team recap videos. Perfect for athletes, clubs, and social media.</p><a href="#contactForm" class="service-cta" data-service="Sports Videography / Highlight Films" aria-label="Request a quote for Sports Videography / Highlight Films">Request a quote →</a></li>
+<li><h3>Media Days / Team Photo Days</h3><p>Professional individual portraits, team photos, creative poses, and social media content for teams and organizations. Custom graphics and branding available.</p><a href="#contactForm" class="service-cta" data-service="Media Days / Team Photo Days" aria-label="Request a quote for Media Days / Team Photo Days">Request a quote →</a></li>
+<li><h3>Senior &amp; Athlete Portraits</h3><p>Personalized portrait sessions for seniors and athletes. Perfect for college commitments, recruiting, social media, and personal branding.</p><a href="#contactForm" class="service-cta" data-service="Senior &amp; Athlete Portraits" aria-label="Request a quote for Senior &amp; Athlete Portraits">Request a quote →</a></li>
+<li><h3>Event Photography</h3><p>Professional coverage of banquets, award ceremonies, signing days, school events, and special occasions with high-quality edited photos.</p><a href="#contactForm" class="service-cta" data-service="Event Photography" aria-label="Request a quote for Event Photography">Request a quote →</a></li>
+<li><h3>Tournament Coverage</h3><p>Full tournament coverage for clubs and organizations with fast turnaround times, team galleries, and action photos throughout the event.</p><a href="#contactForm" class="service-cta" data-service="Tournament Coverage" aria-label="Request a quote for Tournament Coverage">Request a quote →</a></li>
+<li><h3>Social Media Content Creation</h3><p>Short-form vertical videos, reels, behind-the-scenes content, and promotional media designed to grow teams' and athletes' social media presence.</p><a href="#contactForm" class="service-cta" data-service="Social Media Content Creation" aria-label="Request a quote for Social Media Content Creation">Request a quote →</a></li>
+<li><h3>Graphics</h3><p>Game day posts, commitment announcements, player cards and social media graphics for teams and athletes.</p><a href="#contactForm" class="service-cta" data-service="Graphics" aria-label="Request a quote for Graphics">Request a quote →</a></li>
+</ul></div></section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <div class="gallery-header">
-    <div>
-      <p class="section-label reveal">Selected work</p>
-      <h2 class="section-title reveal">The portfolio</h2>
-    </div>
-    <div class="filter-bar" id="filterBar">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="sports">Sports</button>
-      <button class="filter-btn" data-filter="portrait">Portrait</button>
-      <button class="filter-btn" data-filter="street">Street</button>
-    </div>
-  </div>
-  <div class="gallery-grid" id="galleryGrid">
-    <!-- Image 1: YOUR PHOTO -->
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(0)">
-      <img src="DSC00079.JPEG" alt="Sports action shot 1" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(1)">
-      <img src="DSC00583.JPG" alt="Sports action shot 2" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(2)">
-      <img src="DSC06939.JPG" alt="Portrait" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(3)">
-      <img src="DSC09766.JPG" alt="Sports action shot 3" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(4)">
-      <img src="4.jpg" alt="Landscape" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="street" onclick="openLightbox(5)">
-      <img src="DSC06362.JPG" alt="Street photography" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Street · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(6)">
-      <img src="DSC04454.JPEG" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2025</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(7)">
-      <img src="IMG_0611.JPG" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2025</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(8)">
-      <img src="IMG_9704.JPG" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2025</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(9)">
-      <img src="IMG_7933.JPG" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2025</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(10)">
-      <img src="DSC00899.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(11)">
-      <img src="DSC04782.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(12)">
-      <img src="DSC09002.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(13)">
-      <img src="DSC09674.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(14)">
-      <img src="DSC05843.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(15)">
-      <img src="DSC06316.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(16)">
-      <img src="DSC06577.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(17)">
-      <img src="DSC06992.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(18)">
-      <img src="DSC07002.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(19)">
-      <img src="DSC08004.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(20)">
-      <img src="DSC08045.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(21)">
-      <img src="DSC08060.JPEG" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(22)">
-      <img src="DSC08100.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(23)">
-      <img src="DSC08132.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-    <div class="gallery-item reveal" data-category="sports" onclick="openLightbox(24)">
-      <img src="DSC08658.jpg" alt="Sports action shot" loading="lazy" />
-      <div class="item-overlay"><span class="item-meta">Sports · 2026</span></div>
-    </div>
-  </div>
-</section>
+<section id="graphics"><div class="wrap"><div class="head"><h2>Graphics</h2><a class="service-cta" href="graphics.html">See all graphics →</a></div>
+<div class="grid posters teaser">
+<button type="button" class="tile" data-cat="game" data-full="img/hc-football-3-copy.jpg" data-caption="HC Football"><span class="im"><img src="img/hc-football-3-copy-sm.jpg" alt="Football game day graphic for HCRHS vs. Ridge" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/untitled-2.jpg" data-caption="HC Basketball"><span class="im"><img src="img/untitled-2-sm.jpg" alt="Basketball game day graphic for Hunterdon Central vs. Bridgewater" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/hcrhs-vs-morristown-copy.jpg" data-caption="HCRHS vs. Morristown"><span class="im"><img src="img/hcrhs-vs-morristown-copy-sm.jpg" alt="Lacrosse game day graphic for HCRHS vs. Morristown" loading="lazy"></span></button>
+<button type="button" class="tile" data-cat="commit" data-full="img/madison-decator-committment-copy.jpg" data-caption="Madison Decator commitment"><span class="im"><img src="img/madison-decator-committment-copy-sm.jpg" alt="Soccer commitment graphic for Lycoming" loading="lazy"></span></button>
+</div></div></section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-image-wrap reveal">
-    <img src="IMG_8006 2.JPG" alt="B.DaSilva — photographer" />
-    <div class="about-accent"></div>
-    <div class="about-box"></div>
-  </div>
-  <div>
-    <p class="section-label reveal">The person behind the lens</p>
-    <h2 class="section-title reveal">About <em>Brandon DaSilva</em></h2>
-    <p class="about-body reveal">
-      Hi, I'm Brandon DaSilva, a sports photographer based in Hunterdon County, NJ. I've been behind the lens for 2+ years, covering everything from Friday night football to tournament weekends, capturing the moments that matter most.
-      <br><br>
-      What drives me is simple: every athlete deserves to be seen. Whether it's the star player or the kid coming off the bench, I make sure no moment goes unnoticed. As a high schooler myself, I know firsthand how much these games mean and I bring that passion to every shot.
-    </p>
-    <div class="about-stats reveal">
-      <div>
-        <div class="stat-num">2+</div>
-        <div class="stat-label">Years shooting</div>
-      </div>
-      <div>
-        <div class="stat-num">10,000+</div>
-        <div class="stat-label">Photos Delivered</div>
-      </div>
-      <div>
-        <div class="stat-num">100+</div>
-        <div class="stat-label">Events Covered</div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="band" id="reviews"><div class="wrap"><h2>What clients say</h2>
+<div class="big"><figure><blockquote>“Brandon didn't just create a highlight video — he documented our entire season in a way that our players, coaches, and families will be able to look back on for years. His attention to detail, professionalism, and ability to capture the emotion behind every game made the documentary something truly special. He became part of our program, and we're incredibly grateful for the work he put in.”</blockquote><figcaption>Coach, Hunterdon Central Boys Basketball</figcaption></figure></div>
+<div class="three"><figure><blockquote>“We are beyond grateful you were able to catch these special moments for the boys and would love to use you in the future.”</blockquote><figcaption>A Happy Client</figcaption></figure>
+<figure><blockquote>“Working with Brandon was an awesome experience. He made media day fun and comfortable, and the final photos looked like something you'd see from a college athletic program. He has an eye for the small details that make every photo stand out. I couldn't be happier with the results.”</blockquote><figcaption>High School Athlete</figcaption></figure>
+<figure><blockquote>“The photos Brandon delivered were incredible. Every image captured the intensity and emotion of the game while making each player feel like the star of the moment. The turnaround time was fast, the quality was outstanding, and we'll definitely be booking him again.”</blockquote><figcaption>Varsity Soccer Parent</figcaption></figure></div></div></section>
 
-<!-- SERVICES -->
-<section id="services" aria-label="Photography and videography services">
-  <p class="section-label reveal">What I offer</p>
-  <h2 class="section-title reveal">Services &amp; <em>packages</em></h2>
-  <div class="services-grid">
+<section id="about"><div class="wrap about"><img src="img/img-8006-2.jpg" alt="Brandon DaSilva sitting on the sideline with a camera, in black and white" width="1066" height="1600" loading="lazy">
+<div><h2>About Brandon DaSilva</h2>
+<p>Hi, I'm Brandon DaSilva, a sports photographer based in Hunterdon County, NJ. I've been behind the lens for 2+ years, covering everything from Friday night football to tournament weekends, capturing the moments that matter most.</p>
+<p>What drives me is simple: every athlete deserves to be seen. Whether it's the star player or the kid coming off the bench, I make sure no moment goes unnoticed. As a high schooler myself, I know firsthand how much these games mean and I bring that passion to every shot.</p>
+<div class="stats"><div><b>2+</b><span>Years shooting</span></div><div><b>10,000+</b><span>Photos delivered</span></div><div><b>100+</b><span>Events covered</span></div></div>
+</div></div></section>
 
-    <article class="service-card reveal">
-      <h3 class="service-name">Sports Photography / Game Coverage</h3>
-      <p class="service-desc">Capturing the excitement of sports events, games, and athlete portraits. On-location coverage across New Jersey and beyond.</p>
-      <a href="#contactForm" class="service-cta" data-service="Sports Photography / Game Coverage">Request a quote →</a>
-    </article>
-
-    <article class="service-card reveal">
-      <h3 class="service-name">Sports Videography / Highlight Films</h3>
-      <p class="service-desc">Professional game filming, cinematic highlight reels, player showcases, and team recap videos. Perfect for athletes, clubs, and social media.</p>
-      <a href="#contactForm" class="service-cta" data-service="Sports Videography / Highlight Films">Request a quote →</a>
-    </article>
-
-    <article class="service-card reveal">
-      <h3 class="service-name">Media Days / Team Photo Days</h3>
-      <p class="service-desc">Professional individual portraits, team photos, creative poses, and social media content for teams and organizations. Custom graphics and branding available.</p>
-      <a href="#contactForm" class="service-cta" data-service="Media Days / Team Photo Days">Request a quote →</a>
-    </article>
-
-    <article class="service-card reveal">
-      <h3 class="service-name">Senior &amp; Athlete Portraits</h3>
-      <p class="service-desc">Personalized portrait sessions for seniors and athletes. Perfect for college commitments, recruiting, social media, and personal branding.</p>
-      <a href="#contactForm" class="service-cta" data-service="Senior &amp; Athlete Portraits">Request a quote →</a>
-    </article>
-
-    <article class="service-card reveal">
-      <h3 class="service-name">Event Photography</h3>
-      <p class="service-desc">Professional coverage of banquets, award ceremonies, signing days, school events, and special occasions with high-quality edited photos.</p>
-      <a href="#contactForm" class="service-cta" data-service="Event Photography">Request a quote →</a>
-    </article>
-
-    <article class="service-card reveal">
-      <h3 class="service-name">Tournament Coverage</h3>
-      <p class="service-desc">Full tournament coverage for clubs and organizations with fast turnaround times, team galleries, and action photos throughout the event.</p>
-      <a href="#contactForm" class="service-cta" data-service="Tournament Coverage">Request a quote →</a>
-    </article>
-
-    <article class="service-card reveal">
-      <h3 class="service-name">Social Media Content Creation</h3>
-      <p class="service-desc">Short-form vertical videos, reels, behind-the-scenes content, and promotional media designed to grow teams' and athletes' social media presence.</p>
-      <a href="#contactForm" class="service-cta" data-service="Social Media Content Creation">Request a quote →</a>
-    </article>
-
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials" style="background: #0d0d0d;">
-  <p class="section-label reveal">Kind words</p>
-  <h2 class="section-title reveal">What clients <em>say</em></h2>
-  <div class="testimonials-track reveal" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; margin-top:3rem;">
-
-    <div style="padding:2rem; background:#111; border-left:2px solid var(--accent);">
-      <p style="font-family:var(--serif); font-size:1.15rem; font-weight:300; line-height:1.7; color:var(--cream); font-style:italic; margin-bottom:1.5rem;">"We are beyond grateful you were able to catch these special moments for the boys and would love to use you in the future."</p>
-      <p style="font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);">— A Happy Client</p>
-    </div>
-
-    <div style="padding:2rem; background:#111; border-left:2px solid var(--accent);">
-      <p style="font-family:var(--serif); font-size:1.15rem; font-weight:300; line-height:1.7; color:var(--cream); font-style:italic; margin-bottom:1.5rem;">"Working with Brandon was an awesome experience. He made media day fun and comfortable, and the final photos looked like something you'd see from a college athletic program. He has an eye for the small details that make every photo stand out. I couldn't be happier with the results."</p>
-      <p style="font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);">— High School Athlete</p>
-    </div>
-
-    <div style="padding:2rem; background:#111; border-left:2px solid var(--accent);">
-      <p style="font-family:var(--serif); font-size:1.15rem; font-weight:300; line-height:1.7; color:var(--cream); font-style:italic; margin-bottom:1.5rem;">"The photos Brandon delivered were incredible. Every image captured the intensity and emotion of the game while making each player feel like the star of the moment. The turnaround time was fast, the quality was outstanding, and we'll definitely be booking him again."</p>
-      <p style="font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);">— Varsity Soccer Parent</p>
-    </div>
-
-    <div style="padding:2rem; background:#111; border-left:2px solid var(--accent);">
-      <p style="font-family:var(--serif); font-size:1.15rem; font-weight:300; line-height:1.7; color:var(--cream); font-style:italic; margin-bottom:1.5rem;">"Brandon didn't just create a highlight video — he documented our entire season in a way that our players, coaches, and families will be able to look back on for years. His attention to detail, professionalism, and ability to capture the emotion behind every game made the documentary something truly special. He became part of our program, and we're incredibly grateful for the work he put in."</p>
-      <p style="font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);">— Coach, Hunterdon Central Boys Basketball</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div>
-    <p class="section-label reveal">Get in touch</p>
-    <h2 class="section-title reveal">Let's <em>make</em><br>something.</h2>
-    <p class="contact-intro reveal">Available for sports shoots, editorial work, and collaborations. Response within 48 hours.</p>
-    <div class="contact-info reveal">
-      <div class="contact-row">📍 <span><strong>Based in</strong> Hunterdon County, NJ</span></div>
-      <div class="contact-row">✉ <span><strong>Email</strong> <a href="mailto:bmdphotos1@gmail.com" style="color:var(--accent);">bmdphotos1@gmail.com</a></span></div>
-    </div>
-    <div class="social-links reveal">
-      <a href="https://www.instagram.com/b.dasilva.photography/" class="social-link" target="_blank">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        Instagram
-      </a>
-      <a href="https://www.linkedin.com/in/brandon-dasilva-344164407/" class="social-link" target="_blank">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        LinkedIn
-      </a>
-    </div>
-  </div>
-  <form class="contact-form reveal" id="contactForm">
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;" class="name-grid">
-      <div class="form-field">
-        <label for="fname">First name</label>
-        <input type="text" id="fname" placeholder="Jane" autocomplete="given-name" required />
-      </div>
-      <div class="form-field">
-        <label for="lname">Last name</label>
-        <input type="text" id="lname" placeholder="Smith" autocomplete="family-name" required />
-      </div>
-    </div>
-    <div class="form-field">
-      <label for="email">Email address</label>
-      <input type="email" id="email" placeholder="jane@example.com" autocomplete="email" required />
-    </div>
-    <div class="form-field">
-      <label for="phone">Phone number (optional)</label>
-      <input type="tel" id="phone" placeholder="908-555-0123" autocomplete="tel" />
-    </div>
-    <div class="form-field">
-      <label for="project">What do you need?</label>
-      <select id="project" required>
+<section class="band" id="contact"><div class="wrap contact"><div><h2>Request a quote</h2>
+<p class="lead">Tell me about your team or event and I'll respond within 48 hours.</p>
+<ul class="details"><li>Based in Hunterdon County, NJ</li><li><a href="mailto:bmdphotos1@gmail.com">bmdphotos1@gmail.com</a></li><li><a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/brandon-dasilva-344164407/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+<form class="contact-form" id="contactForm">
+<div class="two"><div class="form-field"><label for="fname">First name</label><input type="text" id="fname" autocomplete="given-name" required></div>
+<div class="form-field"><label for="lname">Last name</label><input type="text" id="lname" autocomplete="family-name" required></div></div>
+<div class="two"><div class="form-field"><label for="email">Email address</label><input type="email" id="email" autocomplete="email" required></div>
+<div class="form-field"><label for="phone">Phone number (optional)</label><input type="tel" id="phone" autocomplete="tel"></div></div>
+<div class="form-field"><label for="project">What do you need?</label><select id="project" required>
         <option value="">Select one…</option>
         <option>Sports Photography / Game Coverage</option>
         <option>Sports Videography / Highlight Films</option>
@@ -629,148 +112,18 @@
         <option>Social Media Content Creation</option>
         <option>Graphics</option>
         <option>Something else</option>
-      </select>
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;" class="name-grid">
-      <div class="form-field">
-        <label for="eventDate">Event date (if known)</label>
-        <input type="date" id="eventDate" />
-      </div>
-      <div class="form-field">
-        <label for="eventTime">Start time (if known)</label>
-        <input type="time" id="eventTime" />
-      </div>
-    </div>
-    <div class="form-field">
-      <label for="eventLocation">Location (if known)</label>
-      <input type="text" id="eventLocation" placeholder="School, field or town" />
-    </div>
-    <div class="form-field">
-      <label for="message">Tell me about it</label>
-      <textarea id="message" placeholder="Team or athlete, what you'd like covered, and anything else I should know…" required></textarea>
-    </div>
-    <div class="form-success" id="formSuccess" role="status" tabindex="-1"></div>
-    <button type="submit" class="btn-submit">Request a quote →</button>
-  </form>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <span class="footer-copy">© 2026 B.DaSilva.Photography. All rights reserved.</span>
-  <span class="footer-logo">B.DaSilva.Photography</span>
-</footer>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-  <button class="lightbox-prev" onclick="shiftLightbox(-1)" aria-label="Previous">‹</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-  <button class="lightbox-next" onclick="shiftLightbox(1)" aria-label="Next">›</button>
-  <p class="lightbox-caption" id="lightboxCaption"></p>
-</div>
-
-<script>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 60); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => observer.observe(el));
-
-  function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryGrid = document.getElementById('galleryGrid');
-
-  // Store original order on load
-  const originalOrder = Array.from(galleryGrid.querySelectorAll('.gallery-item'));
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-
-      const items = Array.from(galleryGrid.querySelectorAll('.gallery-item'));
-
-      if (filter === 'all') {
-        // Restore original order
-        originalOrder.forEach(item => {
-          item.style.opacity = '1';
-          item.style.pointerEvents = 'auto';
-          galleryGrid.appendChild(item);
-        });
-      } else {
-        // Sort: matching first, non-matching after
-        const matching = items.filter(i => i.dataset.category === filter);
-        const rest = items.filter(i => i.dataset.category !== filter);
-
-        [...matching, ...rest].forEach(item => {
-          galleryGrid.appendChild(item);
-        });
-
-        // Show/hide with opacity
-        items.forEach(item => {
-          const show = item.dataset.category === filter;
-          item.style.opacity = show ? '1' : '0.15';
-          item.style.pointerEvents = show ? 'auto' : 'none';
-        });
-      }
-    });
-  });
-
-  const lightboxImages = [
-    { src: 'DSC00079.JPEG', caption: 'Sports · 2026' },
-    { src: 'DSC00583.JPG',  caption: 'Sports · 2026' },
-    { src: 'DSC06939.JPG',  caption: 'Sports · 2026' },
-    { src: 'DSC09766.JPG',  caption: 'Sports · 2026' },
-    { src: '4.jpg',         caption: 'Sports · 2026' },
-    { src: 'DSC06362.JPG',  caption: 'Street · 2026' },
-    { src: 'DSC04454.JPEG', caption: 'Sports · 2025' },
-    { src: 'IMG_0611.JPG',  caption: 'Sports · 2025' },
-    { src: 'IMG_9704.JPG',  caption: 'Sports · 2025' },
-    { src: 'IMG_7933.JPG',  caption: 'Sports · 2025' },
-    { src: 'DSC00899.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC04782.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC09002.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC09674.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC05843.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC06316.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC06577.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC06992.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC07002.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC08004.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC08045.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC08060.JPEG', caption: 'Sports · 2026' },
-    { src: 'DSC08100.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC08132.jpg',  caption: 'Sports · 2026' },
-    { src: 'DSC08658.jpg',  caption: 'Sports · 2026' },
-  ];
-  let currentIndex = 0;
-
-  function openLightbox(index) { currentIndex = index; updateLightbox(); document.getElementById('lightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
-  function shiftLightbox(dir) { currentIndex = (currentIndex + dir + lightboxImages.length) % lightboxImages.length; updateLightbox(); }
-  function updateLightbox() {
-    const { src, caption } = lightboxImages[currentIndex];
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightboxImg').alt = caption;
-    document.getElementById('lightboxCaption').textContent = caption;
-  }
-  document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
-  document.addEventListener('keydown', (e) => {
-    const lb = document.getElementById('lightbox');
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') shiftLightbox(-1);
-    if (e.key === 'ArrowRight') shiftLightbox(1);
-  });
-
-</script>
+      </select></div>
+<div class="two"><div class="form-field"><label for="eventDate">Event date (if known)</label><input type="date" id="eventDate"></div>
+<div class="form-field"><label for="eventTime">Start time (if known)</label><input type="time" id="eventTime"></div></div>
+<div class="form-field"><label for="eventLocation">Location (if known)</label><input type="text" id="eventLocation" placeholder="School, field or town"></div>
+<div class="form-field"><label for="message">Tell me about it</label><textarea id="message" placeholder="Team or athlete, what you'd like covered, and anything else I should know…" required></textarea></div>
+<div class="form-success" id="formSuccess" role="status" tabindex="-1"></div>
+<button type="submit" class="btn btn-primary btn-submit">Request a quote →</button>
+</form></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 B.DaSilva.Photography. All rights reserved.</span><nav aria-label="Footer"><a href="#photos">Photos</a><a href="graphics.html">Graphics</a><a href="#services">Services</a><a href="#about">About</a><a href="#contactForm">Request a quote</a><a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" rel="noopener">Instagram</a></nav></div></footer>
+<dialog aria-label="Photo viewer"><button type="button" class="x" aria-label="Close">×</button><button type="button" class="prev" aria-label="Previous">‹</button><img alt=""><button type="button" class="next" aria-label="Next">›</button><p aria-live="polite"></p></dialog>
+<script src="site.js"></script>
 <script>
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwQT076RwhYoZQUIFs0BEgMDLkHl01qmFRIxXyoHMVcS93kn-_CXNpj64_SoTY19blf/exec';

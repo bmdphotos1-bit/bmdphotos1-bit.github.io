@@ -1,384 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Graphics — B.DaSilva.Photography</title>
-  <link rel="icon" type="image/png" href="Asset 5@2x.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ink:       #0e0e0e;
-      --ink-mid:   #3a3a3a;
-      --ink-soft:  #888;
-      --cream:     #f5f2ee;
-      --accent:    #4a9eff;
-      --white:     #ffffff;
-      --nav-h:     72px;
-      --serif:     'Bebas Neue', Impact, sans-serif;
-      --sans:      'Inter', system-ui, sans-serif;
-      --ease:      cubic-bezier(.22,.68,0,1.2);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { font-family: var(--sans); background: var(--ink); color: var(--cream); -webkit-font-smoothing: antialiased; }
-    img { display: block; width: 100%; object-fit: cover; }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; font-family: var(--sans); border: none; background: none; }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: var(--nav-h);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      background: rgba(14,14,14,.88); backdrop-filter: blur(12px);
-    }
-    .nav-logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; letter-spacing: .04em; color: var(--cream); display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
-    .nav-logo-dot { width: 36px; height: 36px; border-radius: 50%; background: url("Asset 5@2x.png") center/contain no-repeat; flex-shrink: 0; }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); transition: color .2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--cream); }
-    .nav-toggle { display: none; flex-direction: column; gap: 5px; padding: 4px; }
-    .nav-toggle span { display: block; width: 24px; height: 1px; background: var(--cream); transition: .3s; }
-    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 99; background: rgba(14,14,14,.97); align-items: center; justify-content: center; flex-direction: column; gap: 2.5rem; }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--cream); }
-
-    /* PAGE HEADER */
-    .page-header {
-      padding: calc(var(--nav-h) + 4rem) clamp(1.5rem, 5vw, 4rem) 4rem;
-      background: #0a0a0a;
-      border-bottom: 1px solid rgba(74,158,255,.1);
-    }
-    .page-header .section-label { font-size: .65rem; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; opacity: .9; }
-    .page-header h1 { font-family: var(--serif); font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; line-height: 1; color: var(--cream); margin-bottom: 1rem; letter-spacing: .02em; }
-    .page-header p { font-size: .95rem; line-height: 1.8; color: rgba(245,242,238,.5); max-width: 480px; }
-
-    /* GRAPHICS GRID */
-    .graphics-section { padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem); }
-    .graphics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .graphic-card {
-      background: #111;
-      border: 1px solid rgba(74,158,255,.1);
-      border-radius: 4px;
-      overflow: hidden;
-      transition: border-color .3s, transform .3s;
-    }
-    .graphic-card:hover { border-color: rgba(74,158,255,.4); transform: translateY(-3px); }
-    .graphic-card-img {
-      aspect-ratio: 1;
-      background: #1a1a1a;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--ink-soft); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
-    }
-    .graphic-card-img img { width: 100%; height: 100%; object-fit: cover; }
-    .graphic-card-info { padding: 1.25rem; }
-    .graphic-card-title { font-family: var(--serif); font-size: 1.4rem; color: var(--cream); margin-bottom: .4rem; letter-spacing: .02em; }
-    .graphic-card-tag { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-
-    /* COMING SOON STATE */
-    .coming-soon {
-      text-align: center;
-      padding: 6rem 2rem;
-      color: var(--ink-soft);
-    }
-    .coming-soon h2 { font-family: var(--serif); font-size: clamp(2.5rem, 6vw, 4rem); color: var(--cream); margin-bottom: 1rem; letter-spacing: .02em; }
-    .coming-soon p { font-size: .9rem; line-height: 1.8; max-width: 400px; margin: 0 auto 2rem; color: rgba(245,242,238,.4); }
-    .coming-soon a { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid rgba(74,158,255,.3); padding-bottom: .2rem; transition: border-color .2s; }
-    .coming-soon a:hover { border-color: var(--accent); }
-
-    .g-filter { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem 1rem; border: 1px solid rgba(74,158,255,.2); color: var(--ink-soft); border-radius: 2px; transition: all .2s; cursor: pointer; background: none; font-family: var(--sans); }
-    .g-filter:hover, .g-filter.active { border-color: var(--accent); color: var(--accent); }
-
-    /* LIGHTBOX */
-    .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(10,10,10,.96); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
-    .lightbox.open { opacity: 1; pointer-events: all; }
-    .lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; width: auto; border-radius: 2px; }
-    .lightbox-close { position: fixed; top: 1.5rem; right: 2rem; font-size: 1.75rem; color: var(--ink-soft); transition: color .2s; z-index: 201; background: none; border: none; cursor: pointer; line-height: 1; }
-    .lightbox-close:hover { color: var(--cream); }
-    .lightbox-prev, .lightbox-next { position: fixed; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--ink-soft); padding: 1rem; transition: color .2s; background: none; border: none; cursor: pointer; }
-    .lightbox-prev { left: 1rem; }
-    .lightbox-next { right: 1rem; }
-    .lightbox-prev:hover, .lightbox-next:hover { color: var(--cream); }
-    .lightbox-caption { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
-
-    /* FOOTER */
-    footer { padding: 2.5rem clamp(1.5rem, 5vw, 4rem); border-top: 1px solid rgba(74,158,255,.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: #0a0a0a; }
-    .footer-copy { font-size: .7rem; letter-spacing: .06em; color: var(--ink-soft); }
-    .footer-logo { font-family: var(--serif); font-size: 1.1rem; color: rgba(245,242,238,.4); letter-spacing: .04em; }
-
-    /* RESPONSIVE */
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .nav-toggle { display: flex; }
-      .graphics-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphics | B.DaSilva.Photography</title>
+<meta name="description" content="Game day posts, commitment announcements and social media graphics for teams and athletes.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<nav>
-  <a class="nav-logo" href="index.html">
-    <div class="nav-logo-dot"></div>
-    B.DaSilva.Photography
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html#portfolio">Work</a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="graphics.html" class="active">Graphics</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-  <button class="nav-toggle" aria-label="Open menu" onclick="toggleMobileMenu()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#" style="font-size:1.1rem;color:var(--accent);margin-bottom:.5rem;">B.DaSilva.Photography</a>
-  <a href="index.html#portfolio" onclick="toggleMobileMenu()">Work</a>
-  <a href="index.html#about" onclick="toggleMobileMenu()">About</a>
-  <a href="index.html#services" onclick="toggleMobileMenu()">Services</a>
-  <a href="graphics.html" onclick="toggleMobileMenu()">Graphics</a>
-  <a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a>
-</div>
-
-<div class="page-header">
-  <p class="section-label">Creative work</p>
-  <h1>Graphics</h1>
-  <p>Sports graphics, player cards, team edits, and social media content. Add your work below as you go.</p>
-</div>
-
-<section class="graphics-section">
-  <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:2rem;">
-    <button class="g-filter active" data-filter="all" onclick="filterGraphics(this)">All</button>
-    <button class="g-filter" data-filter="Game Day" onclick="filterGraphics(this)">Game Day</button>
-    <button class="g-filter" data-filter="Commitment" onclick="filterGraphics(this)">Commitment</button>
-  </div>
-  <div class="graphics-grid" id="graphicsGrid">
-
-    <div class="graphic-card" data-order="0" onclick="openLightbox(0)">
-      <div class="graphic-card-img">
-        <img src="GAME DAY copy.jpg" alt="Game Day Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">Game Day</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="1" onclick="openLightbox(1)">
-      <div class="graphic-card-img">
-        <img src="GAMEDAY - SEMI FINAL copy.jpg" alt="Semi Final Game Day Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">Semi Final</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="2" onclick="openLightbox(2)">
-      <div class="graphic-card-img">
-        <img src="HC Football 3 copy.jpg" alt="HC Football Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">HC Football</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="3" onclick="openLightbox(3)">
-      <div class="graphic-card-img">
-        <img src="HCRHS vs Morristown copy.jpg" alt="HCRHS vs Morristown Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">HCRHS vs Morristown</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="4" onclick="openLightbox(4)">
-      <div class="graphic-card-img">
-        <img src="HCRHS vs Pennignton copy.jpg" alt="HCRHS vs Pennington Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">HCRHS vs Pennington</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="5" onclick="openLightbox(5)">
-      <div class="graphic-card-img">
-        <img src="Lacross Gameday.jpg" alt="Lacrosse Game Day Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">Lacrosse Game Day</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="6" onclick="openLightbox(6)">
-      <div class="graphic-card-img">
-        <img src="PINGRY GAME DAY copy.jpg" alt="Pingry Game Day Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">Pingry Game Day</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="7" onclick="openLightbox(7)">
-      <div class="graphic-card-img">
-        <img src="Untitled-2.jpg" alt="Game Day Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">Game Day</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="8" onclick="openLightbox(8)">
-      <div class="graphic-card-img">
-        <img src="LEO COMMITTMENT copy.jpg" alt="Leo Commitment Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Commitment</p>
-        <h3 class="graphic-card-title">Leo — Commitment</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="9" onclick="openLightbox(9)">
-      <div class="graphic-card-img">
-        <img src="Madison Decator COMMITTMENT copy.jpg" alt="Madison Decator Commitment Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Commitment</p>
-        <h3 class="graphic-card-title">Madison Decator — Commitment</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="10" onclick="openLightbox(10)">
-      <div class="graphic-card-img">
-        <img src="HC vs. Hopewell Valley .jpg" alt="HC vs Hopewell Valley Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">HC vs. Hopewell Valley</h3>
-      </div>
-    </div>
-
-    <div class="graphic-card" data-order="11" onclick="openLightbox(11)">
-      <div class="graphic-card-img">
-        <img src="HC vs. Union .jpg" alt="HC vs Union Graphic" />
-      </div>
-      <div class="graphic-card-info">
-        <p class="graphic-card-tag">Game Day</p>
-        <h3 class="graphic-card-title">HC vs. Union</h3>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-  <button class="lightbox-prev" onclick="shiftLightbox(-1)" aria-label="Previous">‹</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-  <button class="lightbox-next" onclick="shiftLightbox(1)" aria-label="Next">›</button>
-  <p class="lightbox-caption" id="lightboxCaption"></p>
-</div>
-
-<footer>
-  <span class="footer-copy">© 2026 B.DaSilva.Photography. All rights reserved.</span>
-  <span class="footer-logo">B.DaSilva.Photography</span>
-</footer>
-
-<script>
-  function toggleMobileMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  }
-
-  const graphics = [
-    { src: 'GAME DAY copy.jpg',                       caption: 'Game Day' },
-    { src: 'GAMEDAY - SEMI FINAL copy.jpg',           caption: 'Semi Final' },
-    { src: 'HC Football 3 copy.jpg',                  caption: 'HC Football' },
-    { src: 'HCRHS vs Morristown copy.jpg',            caption: 'HCRHS vs Morristown' },
-    { src: 'HCRHS vs Pennignton copy.jpg',            caption: 'HCRHS vs Pennington' },
-    { src: 'Lacross Gameday.jpg',                     caption: 'Lacrosse Game Day' },
-    { src: 'PINGRY GAME DAY copy.jpg',                caption: 'Pingry Game Day' },
-    { src: 'Untitled-2.jpg',                          caption: 'Game Day' },
-    { src: 'LEO COMMITTMENT copy.jpg',                caption: 'Leo — Commitment' },
-    { src: 'Madison Decator COMMITTMENT copy.jpg',    caption: 'Madison Decator — Commitment' },
-    { src: 'HC vs. Hopewell Valley .jpg',             caption: 'HC vs. Hopewell Valley' },
-    { src: 'HC vs. Union .jpg',                       caption: 'HC vs. Union' },
-  ];
-  let currentIndex = 0;
-
-  function openLightbox(index) {
-    currentIndex = index;
-    updateLightbox();
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function shiftLightbox(dir) {
-    currentIndex = (currentIndex + dir + graphics.length) % graphics.length;
-    updateLightbox();
-  }
-  function updateLightbox() {
-    const { src, caption } = graphics[currentIndex];
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightboxImg').alt = caption;
-    document.getElementById('lightboxCaption').textContent = caption;
-  }
-  document.getElementById('lightbox').addEventListener('click', function(e) {
-    if (e.target === this) closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    const lb = document.getElementById('lightbox');
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') shiftLightbox(-1);
-    if (e.key === 'ArrowRight') shiftLightbox(1);
-  });
-
-  function filterGraphics(btn) {
-    document.querySelectorAll('.g-filter').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    const grid = document.getElementById('graphicsGrid');
-    const cards = Array.from(grid.querySelectorAll('.graphic-card'));
-
-    if (filter === 'all') {
-      cards.sort((a, b) => a.dataset.order - b.dataset.order);
-      cards.forEach(card => {
-        card.style.opacity = '1';
-        card.style.pointerEvents = 'auto';
-        grid.appendChild(card);
-      });
-    } else {
-      const matching = cards.filter(c => c.querySelector('.graphic-card-tag').textContent === filter);
-      const rest = cards.filter(c => c.querySelector('.graphic-card-tag').textContent !== filter);
-      [...matching, ...rest].forEach(card => grid.appendChild(card));
-      cards.forEach(card => {
-        const show = card.querySelector('.graphic-card-tag').textContent === filter;
-        card.style.opacity = show ? '1' : '0.15';
-        card.style.pointerEvents = show ? 'auto' : 'none';
-        card.style.transition = 'opacity .3s ease';
-      });
-    }
-  }
-</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html"><img src="img/logo.png" alt="" width="40" height="40">B.DaSilva.Photography</a>
+<ul class="links"><li><a href="index.html#photos">Photos</a></li><li><a href="graphics.html" aria-current="page">Graphics</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About</a></li><li><a class="btn btn-primary" href="index.html?service=Graphics#contactForm">Request a quote</a></li></ul>
+<button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><a href="index.html#photos">Photos</a><a href="graphics.html" aria-current="page">Graphics</a><a href="index.html#services">Services</a><a href="index.html#about">About</a><a class="btn btn-primary" href="index.html?service=Graphics#contactForm">Request a quote</a></nav>
+<main id="main"><section class="phead"><div class="wrap" data-gallery="graphic"><h1>Graphics</h1>
+<p class="lead">Sports graphics, player cards, team edits, and social media content.</p>
+<div class="tabs" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="game" aria-pressed="false">Game Day</button><button type="button" data-filter="commit" aria-pressed="false">Commitment</button></div>
+<p class="count" aria-live="polite"></p>
+<div class="grid posters page">
+<button type="button" class="tile" data-cat="game" data-full="img/hc-football-3-copy.jpg" data-caption="HC Football"><span class="im"><img src="img/hc-football-3-copy-sm.jpg" alt="Football game day graphic for HCRHS vs. Ridge"></span><span class="cap">HC Football</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/untitled-2.jpg" data-caption="HC Basketball"><span class="im"><img src="img/untitled-2-sm.jpg" alt="Basketball game day graphic for Hunterdon Central vs. Bridgewater"></span><span class="cap">HC Basketball</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/hcrhs-vs-morristown-copy.jpg" data-caption="HCRHS vs. Morristown"><span class="im"><img src="img/hcrhs-vs-morristown-copy-sm.jpg" alt="Lacrosse game day graphic for HCRHS vs. Morristown"></span><span class="cap">HCRHS vs. Morristown</span></button>
+<button type="button" class="tile" data-cat="commit" data-full="img/madison-decator-committment-copy.jpg" data-caption="Madison Decator commitment"><span class="im"><img src="img/madison-decator-committment-copy-sm.jpg" alt="Soccer commitment graphic for Lycoming"></span><span class="cap">Madison Decator commitment</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/hcrhs-vs-pennignton-copy.jpg" data-caption="HCRHS vs. Pennington"><span class="im"><img src="img/hcrhs-vs-pennignton-copy-sm.jpg" alt="Soccer game day graphic for Hunterdon Central vs. Pennington" loading="lazy"></span><span class="cap">HCRHS vs. Pennington</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/gameday-semi-final-copy.jpg" data-caption="Semi Final"><span class="im"><img src="img/gameday-semi-final-copy-sm.jpg" alt="Soccer semi-final game day graphic" loading="lazy"></span><span class="cap">Semi Final</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/hc-vs-hopewell-valley.jpg" data-caption="HC vs. Hopewell Valley"><span class="im"><img src="img/hc-vs-hopewell-valley-sm.jpg" alt="Soccer game day graphic for Hunterdon Central vs. Hopewell Valley" loading="lazy"></span><span class="cap">HC vs. Hopewell Valley</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/lacross-gameday.jpg" data-caption="Lacrosse Game Day"><span class="im"><img src="img/lacross-gameday-sm.jpg" alt="Lacrosse game day graphic for HCRHS vs. Wayne Valley" loading="lazy"></span><span class="cap">Lacrosse Game Day</span></button>
+<button type="button" class="tile" data-cat="commit" data-full="img/leo-committment-copy.jpg" data-caption="Misericordia commitment"><span class="im"><img src="img/leo-committment-copy-sm.jpg" alt="College commitment graphic for Misericordia University" loading="lazy"></span><span class="cap">Misericordia commitment</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/hc-vs-union.jpg" data-caption="HC vs. Union"><span class="im"><img src="img/hc-vs-union-sm.jpg" alt="Soccer game day graphic for HC vs. Union" loading="lazy"></span><span class="cap">HC vs. Union</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/game-day-copy.jpg" data-caption="Game Day"><span class="im"><img src="img/game-day-copy-sm.jpg" alt="Game day graphic for HCRHS vs. Westfield" loading="lazy"></span><span class="cap">Game Day</span></button>
+<button type="button" class="tile" data-cat="game" data-full="img/pingry-game-day-copy.jpg" data-caption="Pingry Game Day"><span class="im"><img src="img/pingry-game-day-copy-sm.jpg" alt="Game day graphic for Hunterdon Central vs. Pingry" loading="lazy"></span><span class="cap">Pingry Game Day</span></button>
+</div></div></section>
+<section class="band cta"><div class="wrap"><h2>Want one for your team?</h2><p class="lead">Tell me the team, the game and when you need it.</p><a class="btn btn-primary" href="index.html?service=Graphics#contactForm">Request a quote</a></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 B.DaSilva.Photography. All rights reserved.</span><nav aria-label="Footer"><a href="index.html#photos">Photos</a><a href="graphics.html" aria-current="page">Graphics</a><a href="index.html#services">Services</a><a href="index.html#about">About</a><a href="index.html?service=Graphics#contactForm">Request a quote</a><a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" rel="noopener">Instagram</a></nav></div></footer>
+<dialog aria-label="Photo viewer"><button type="button" class="x" aria-label="Close">×</button><button type="button" class="prev" aria-label="Previous">‹</button><img alt=""><button type="button" class="next" aria-label="Next">›</button><p aria-live="polite"></p></dialog>
+<script src="site.js"></script>
 </body>
 </html>
