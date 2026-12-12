@@ -193,7 +193,7 @@
     .social-link svg { width: 20px; height: 20px; fill: white; opacity: .5; transition: opacity .2s; }
     .social-link:hover { color: var(--cream); }
     .social-link:hover svg { opacity: 1; }
-    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 6rem; }
     .form-field { display: flex; flex-direction: column; gap: .4rem; }
     .form-field label { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
     .form-field input, .form-field select, .form-field textarea { background: rgba(74,158,255,.04); border: 1px solid rgba(74,158,255,.2); color: var(--cream); padding: .75rem 1rem; font-family: var(--sans); font-size: .9rem; outline: none; transition: border-color .2s; border-radius: 2px; }
@@ -201,6 +201,7 @@
     .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(245,242,238,.25); }
     .form-field textarea { resize: vertical; min-height: 120px; }
     .form-field select option { background: var(--ink); }
+    .form-field input[type="date"], .form-field input[type="time"] { color-scheme: dark; min-height: 2.9rem; -webkit-appearance: none; appearance: none; }
     .btn-submit { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; padding: 1rem 2rem; background: var(--accent); color: var(--ink); border-radius: 2px; font-weight: 500; transition: background .2s, transform .15s; align-self: flex-start; }
     .btn-submit:hover { background: #d4b890; }
     .btn-submit:active { transform: scale(.98); }
@@ -504,43 +505,43 @@
     <article class="service-card reveal">
       <h3 class="service-name">Sports Photography / Game Coverage</h3>
       <p class="service-desc">Capturing the excitement of sports events, games, and athlete portraits. On-location coverage across New Jersey and beyond.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Sports Photography / Game Coverage">Request a quote →</a>
     </article>
 
     <article class="service-card reveal">
       <h3 class="service-name">Sports Videography / Highlight Films</h3>
       <p class="service-desc">Professional game filming, cinematic highlight reels, player showcases, and team recap videos. Perfect for athletes, clubs, and social media.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Sports Videography / Highlight Films">Request a quote →</a>
     </article>
 
     <article class="service-card reveal">
       <h3 class="service-name">Media Days / Team Photo Days</h3>
       <p class="service-desc">Professional individual portraits, team photos, creative poses, and social media content for teams and organizations. Custom graphics and branding available.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Media Days / Team Photo Days">Request a quote →</a>
     </article>
 
     <article class="service-card reveal">
       <h3 class="service-name">Senior &amp; Athlete Portraits</h3>
       <p class="service-desc">Personalized portrait sessions for seniors and athletes. Perfect for college commitments, recruiting, social media, and personal branding.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Senior &amp; Athlete Portraits">Request a quote →</a>
     </article>
 
     <article class="service-card reveal">
       <h3 class="service-name">Event Photography</h3>
       <p class="service-desc">Professional coverage of banquets, award ceremonies, signing days, school events, and special occasions with high-quality edited photos.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Event Photography">Request a quote →</a>
     </article>
 
     <article class="service-card reveal">
       <h3 class="service-name">Tournament Coverage</h3>
       <p class="service-desc">Full tournament coverage for clubs and organizations with fast turnaround times, team galleries, and action photos throughout the event.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Tournament Coverage">Request a quote →</a>
     </article>
 
     <article class="service-card reveal">
       <h3 class="service-name">Social Media Content Creation</h3>
       <p class="service-desc">Short-form vertical videos, reels, behind-the-scenes content, and promotional media designed to grow teams' and athletes' social media presence.</p>
-      <a href="https://www.instagram.com/b.dasilva.photography/" target="_blank" class="service-cta">DM on Instagram for pricing →</a>
+      <a href="#contactForm" class="service-cta" data-service="Social Media Content Creation">Request a quote →</a>
     </article>
 
   </div>
@@ -596,38 +597,60 @@
       </a>
     </div>
   </div>
-  <form class="contact-form reveal" id="contactForm" onsubmit="submitForm(event)">
+  <form class="contact-form reveal" id="contactForm">
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;" class="name-grid">
       <div class="form-field">
         <label for="fname">First name</label>
-        <input type="text" id="fname" placeholder="Jane" required />
+        <input type="text" id="fname" placeholder="Jane" autocomplete="given-name" required />
       </div>
       <div class="form-field">
         <label for="lname">Last name</label>
-        <input type="text" id="lname" placeholder="Smith" required />
+        <input type="text" id="lname" placeholder="Smith" autocomplete="family-name" required />
       </div>
     </div>
     <div class="form-field">
       <label for="email">Email address</label>
-      <input type="email" id="email" placeholder="jane@example.com" required />
+      <input type="email" id="email" placeholder="jane@example.com" autocomplete="email" required />
     </div>
     <div class="form-field">
-      <label for="project">Type of project</label>
-      <select id="project">
+      <label for="phone">Phone number (optional)</label>
+      <input type="tel" id="phone" placeholder="908-555-0123" autocomplete="tel" />
+    </div>
+    <div class="form-field">
+      <label for="project">What do you need?</label>
+      <select id="project" required>
         <option value="">Select one…</option>
-        <option>Sports Shoot / Game Coverage</option>
-        <option>Athlete Portrait</option>
-        <option>Event Coverage</option>
-        <option>Editorial / commercial</option>
+        <option>Sports Photography / Game Coverage</option>
+        <option>Sports Videography / Highlight Films</option>
+        <option>Media Days / Team Photo Days</option>
+        <option>Senior &amp; Athlete Portraits</option>
+        <option>Event Photography</option>
+        <option>Tournament Coverage</option>
+        <option>Social Media Content Creation</option>
+        <option>Graphics</option>
         <option>Something else</option>
       </select>
     </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;" class="name-grid">
+      <div class="form-field">
+        <label for="eventDate">Event date (if known)</label>
+        <input type="date" id="eventDate" />
+      </div>
+      <div class="form-field">
+        <label for="eventTime">Start time (if known)</label>
+        <input type="time" id="eventTime" />
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="eventLocation">Location (if known)</label>
+      <input type="text" id="eventLocation" placeholder="School, field or town" />
+    </div>
     <div class="form-field">
       <label for="message">Tell me about it</label>
-      <textarea id="message" placeholder="A little context about what you're looking for…" required></textarea>
+      <textarea id="message" placeholder="Team or athlete, what you'd like covered, and anything else I should know…" required></textarea>
     </div>
-    <div class="form-success" id="formSuccess">Thank you — I'll be in touch within 48 hours.</div>
-    <button type="submit" class="btn-submit">Send message →</button>
+    <div class="form-success" id="formSuccess" role="status" tabindex="-1"></div>
+    <button type="submit" class="btn-submit">Request a quote →</button>
   </form>
 </section>
 
@@ -747,65 +770,81 @@
     if (e.key === 'ArrowRight') shiftLightbox(1);
   });
 
-  function submitForm(e) {
-    e.preventDefault();
-    const fname = document.getElementById('fname').value;
-    const lname = document.getElementById('lname').value;
-    const email = document.getElementById('email').value;
-    const project = document.getElementById('project').value;
-    const message = document.getElementById('message').value;
-    const subject = encodeURIComponent('Portfolio Inquiry from ' + fname + ' ' + lname);
-    const body = encodeURIComponent('Name: ' + fname + ' ' + lname + '\nEmail: ' + email + '\nProject type: ' + (project || 'Not specified') + '\n\nMessage:\n' + message);
-    window.location.href = 'mailto:bmdphotos1@gmail.com?subject=' + subject + '&body=' + body;
-    document.getElementById('formSuccess').style.display = 'block';
-    e.target.querySelector('.btn-submit').textContent = 'Opening email app ✓';
-    e.target.querySelector('.btn-submit').disabled = true;
-  }
 </script>
 <script>
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwQT076RwhYoZQUIFs0BEgMDLkHl01qmFRIxXyoHMVcS93kn-_CXNpj64_SoTY19blf/exec';
+  var EMAIL = 'bmdphotos1@gmail.com';
+  // Inquiries are only sent from the real website. Anywhere else is a preview and sends nothing.
+  var IS_LIVE = /^(www\.)?bdasilva\.photography$/.test(location.hostname);
 
-  var form = document.querySelector('#contact form') || document.querySelector('form');
-  if (!form) return;
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formSuccess');
+  var button = form.querySelector('.btn-submit');
+  var buttonText = button.textContent;
+  function val(id) { return document.getElementById(id).value.trim(); }
 
-  // Runs alongside whatever your form already does. It only sends a copy to the Google Sheet.
-  form.addEventListener('submit', function () {
-    try {
-      var texts = Array.prototype.filter.call(
-        form.querySelectorAll('input'),
-        function (el) {
-          var t = (el.type || 'text').toLowerCase();
-          return t === 'text' || t === '';
-        }
-      );
-      var emailEl = form.querySelector('input[type="email"]');
-      var selectEl = form.querySelector('select');
-      var textEl = form.querySelector('textarea');
+  // "Request a quote" on a service card picks that service in the form
+  document.querySelectorAll('.service-cta[data-service]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('project').value = link.dataset.service;
+    });
+  });
 
-      var first = texts[0] ? texts[0].value.trim() : '';
-      var last = texts[1] ? texts[1].value.trim() : '';
-      var email = emailEl ? emailEl.value.trim() : '';
-      if (!email || !(first || last)) return;
+  function show(text) {
+    status.textContent = text;
+    status.style.display = 'block';
+    status.focus();
+  }
 
-      var service = '';
-      if (selectEl && selectEl.selectedIndex > 0) {
-        service = selectEl.options[selectEl.selectedIndex].text;
-      }
+  function showError(name, message) {
+    show('Sorry, that didn\'t send. Please check your connection and try again, or ');
+    var link = document.createElement('a');
+    link.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request from ' + name) + '&body=' + encodeURIComponent(message);
+    link.textContent = 'email me instead';
+    link.style.textDecoration = 'underline';
+    status.appendChild(link);
+    status.appendChild(document.createTextNode('.'));
+  }
 
-      var data = new URLSearchParams();
-      data.append('name', (first + ' ' + last).trim());
-      data.append('email', email);
-      data.append('service', service);
-      data.append('message', textEl ? textEl.value.trim() : '');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
 
-      fetch(ENDPOINT, {
-        method: 'POST',
-        mode: 'no-cors',
-        keepalive: true,
-        body: data
-      });
-    } catch (e) {}
+    var name = val('fname') + ' ' + val('lname');
+    var details = [
+      ['Event date', val('eventDate')],
+      ['Start time', val('eventTime')],
+      ['Location', val('eventLocation')],
+      ['Phone', val('phone')]
+    ].filter(function (d) { return d[1]; }).map(function (d) { return d[0] + ': ' + d[1]; });
+    // Details go at the end of the message so they always reach the Website Inquiries tab.
+    var message = val('message') + (details.length ? '\n\n' + details.join('\n') : '');
+
+    var data = new URLSearchParams();
+    data.append('name', name);
+    data.append('email', val('email'));
+    data.append('phone', val('phone').replace(/^[^\d(]+/, ''));
+    data.append('service', val('project'));
+    data.append('message', message);
+
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    var send = IS_LIVE
+      ? fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+      : Promise.resolve();
+
+    send.then(function () {
+      form.reset();
+      show(IS_LIVE
+        ? 'Thank you! Your request was sent. I\'ll be in touch within 48 hours.'
+        : 'PREVIEW ONLY: nothing was sent. On the live site, visitors will see: Thank you! Your request was sent. I\'ll be in touch within 48 hours.');
+    }).catch(function () {
+      showError(name, message);
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = buttonText;
+    });
   });
 })();
 </script>
